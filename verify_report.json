@@ -1,0 +1,392 @@
+{
+  "checks_total": 77,
+  "checks_failed": [],
+  "console_errors": [],
+  "checks": [
+    {
+      "name": "desktop: title",
+      "ok": true,
+      "detail": "상가 시설·집기 인수대장"
+    },
+    {
+      "name": "desktop: catalog has 30 presets",
+      "ok": true,
+      "detail": "30"
+    },
+    {
+      "name": "desktop: 3 default meters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: 3 signature pads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: demo loads 14 items",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "desktop: demo shop name filled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: catalog chips marked added (14)",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "desktop: chip adds item (15)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: rental auto-sets 권리금 미포함",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: qty stepper -> 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: photo thumbnail added",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: photo resized to <=640px",
+      "ok": true,
+      "detail": "dataURL chars=7847"
+    },
+    {
+      "name": "desktop: custom item added (16)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: custom item name editable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: active seg class reflects status",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: tapping added chip does not duplicate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: electric usage auto calc 232",
+      "ok": true,
+      "detail": "232"
+    },
+    {
+      "name": "desktop: custom meter added (4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: custom meter removed (3)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: broker unsigned before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: broker signed after drag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: signature clear button enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: signature cleared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: re-signed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reload keeps 16 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reload keeps broker signature",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reload keeps shop name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reload keeps photo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: preview mode on",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"시설·집기 인수인계 대장\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"카페 모린\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"가산공인중개사사무소\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"금고\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"업소용 제면기 (2구)\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"소유관계별 합계\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"공과금 · 계량기 검침\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"현장 확인 및 서명\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet contains \"기록 보조 문서\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet has 16 item rows",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "desktop: sheet has 3 sign boxes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: sheet sign images (2 demo + 1 drawn)",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "desktop: summary includes totals row",
+      "ok": true,
+      "detail": "구분\t품목 수\t수량\t권리금 포함 수량 | 내 것(양도인)\t8종\t31점\t31점 | 임대인(건물주)\t4종\t8점\t0점 | 렌탈·거래처\t4종\t5점\t0점 | 합계\t16종\t44점\t31점"
+    },
+    {
+      "name": "desktop: sheet photos rendered",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "name": "desktop: PDF generated",
+      "ok": true,
+      "detail": "763646 bytes"
+    },
+    {
+      "name": "desktop: PDF pages >= 1",
+      "ok": true,
+      "detail": "2 pages"
+    },
+    {
+      "name": "desktop: PDF text has shop + item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop print: app UI hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop print: preview bar hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop print: sheet visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: back to editor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: backup JSON has 16 items + 3 sigs",
+      "ok": true,
+      "detail": "인수대장_카페_모린_20261230.json"
+    },
+    {
+      "name": "desktop: reset confirm modal shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reset clears items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reset clears shop name",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reset clears signatures in editor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reset -> preview sheet empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: restore brings 16 items back",
+      "ok": true,
+      "detail": "16"
+    },
+    {
+      "name": "desktop: restore brings signatures back",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "desktop: demo overwrite asks confirmation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: demo cancel keeps 16 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: item removed -> 15",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: undo restores 16",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no horizontal overflow",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: demo loaded 14 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow (top)",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: tap chip adds item",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: photo added",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: landlord switch off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow (items)",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: no horizontal overflow (meters)",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile: broker signed (touch)",
+      "ok": true,
+      "detail": "서명됨 · 12. 30. 13:48"
+    },
+    {
+      "name": "mobile: preview scaled to fit width",
+      "ok": true,
+      "detail": "stage=366, sheetBox=365.85595703125"
+    },
+    {
+      "name": "mobile: preview sheet rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow (preview)",
+      "ok": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "mobile print: app UI hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile print: sheet visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: back to editor",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
