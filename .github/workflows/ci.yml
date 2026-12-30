@@ -21,10 +21,10 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Playwright Chromium and Pillow
+      - name: Install Playwright Chromium, Pillow and PyMuPDF
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install playwright pillow
+          python3 -m pip install playwright pillow pymupdf
           python3 -m playwright install --with-deps chromium
 
       - name: Run verify.py on desktop 1440x900 and mobile 390x844
