@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright Chromium and Pillow
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright pillow
+          python3 -m playwright install --with-deps chromium
+
+      - name: Run verify.py on desktop 1440x900 and mobile 390x844
+        env:
+          SHOP_LEDGER_SHOTS: ${{ github.workspace }}/e2e-shots
+        run: python3 verify.py
+
+      - name: Upload verification report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shop-handover-ledger-verify
+          path: |
+            verify_report.json
+            e2e-shots/
