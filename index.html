@@ -526,6 +526,34 @@ body.preview-mode{background:#E7DFD0;background-image:none}
   .sheet-viewport{padding:14px 10px 60px}
 }
 
+
+/* ---------- v2: 사무소 · 호실 목록 ---------- */
+.office-panel{margin-bottom:16px}
+.office-note{font-family:var(--font-sans);font-size:13.5px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.office-grid{grid-template-columns:repeat(3,1fr)}
+.unit-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 12px}
+.unit-count{font-size:15px;font-weight:700;color:var(--ink-2)}
+.unit-list{display:flex;flex-direction:column;gap:10px}
+.unit-card{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface);border:1.5px solid transparent;border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);flex-wrap:wrap}
+.unit-card.is-current{border-color:var(--accent);background:var(--accent-soft)}
+.unit-main{min-width:0;flex:1 1 260px;display:flex;flex-direction:column;gap:3px}
+.unit-chip{display:inline-flex;align-self:flex-start;align-items:center;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:0;margin-bottom:2px}
+.unit-name{font-family:var(--font-serif);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.unit-meta{font-size:14px;color:var(--ink-2);line-height:1.45;overflow-wrap:anywhere}
+.unit-actions{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.unit-actions .unit-btn{min-height:44px;padding:0 16px;font-size:14.5px}
+.unit-actions .unit-del{color:var(--red)}
+.unit-empty{border:2px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--ink-3);font-size:15.5px}
+.sheet-office{margin:2mm 0 0;font-size:8.6pt;color:#2a3331;letter-spacing:0;display:flex;gap:3mm;align-items:baseline;flex-wrap:wrap}
+.sheet-office strong{font-family:var(--font-serif);font-size:11pt;font-weight:700;letter-spacing:-.01em}
+.sheet-office span{font-size:8.4pt;color:#4a524f}
+@media (max-width:820px){
+  .office-grid{grid-template-columns:1fr}
+  .unit-card{padding:14px 14px}
+  .unit-actions{width:100%}
+  .unit-actions .unit-btn{flex:1 1 auto}
+}
+
 /* ---------- print ---------- */
 @media print{
   @page{size:A4 portrait;margin:13mm 13mm 14mm}
@@ -585,6 +613,36 @@ body.preview-mode{background:#E7DFD0;background-image:none}
         </svg>
         <p class="seal-cap">권리금 계약 전,<br>현장에서 함께 확인해요.</p>
       </div>
+    </section>
+
+    <section class="section" id="sec-units">
+      <div class="sec-head">
+        <p class="eyebrow">사무소 · 호실 목록</p>
+        <h2>여러 호실·상가를 한 곳에 모아 둡니다.</h2>
+        <p class="sec-desc">사무소에서 맡은 상가를 여러 개 저장해 두고, 누르면 그 대장으로 바로 바꿔 쓸 수 있어요. 사무소 정보는 모든 대장의 인쇄 머리말에 들어가요.</p>
+      </div>
+      <div class="panel office-panel">
+        <div class="parties-head" style="margin-top:0">중개사무소 정보 <span class="office-note">— 인쇄 머리말에 들어가요</span></div>
+        <div class="form-grid office-grid">
+          <label class="field">
+            <span class="field-label">사무소명</span>
+            <input type="text" data-office="name" placeholder="예: 가산공인중개사사무소" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">담당자</span>
+            <input type="text" data-office="agent" placeholder="예: 김중개" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">연락처</span>
+            <input type="tel" data-office="phone" placeholder="예: 02-0000-0000" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div class="unit-bar">
+        <span class="unit-count" id="unitCount">대장 1개</span>
+        <button type="button" class="btn btn-primary btn-sm" id="unitAdd">＋ 새 대장 추가</button>
+      </div>
+      <div class="unit-list" id="unitList"></div>
     </section>
 
     <section class="section" id="sec-shop">
@@ -721,12 +779,14 @@ body.preview-mode{background:#E7DFD0;background-image:none}
       <div class="sec-head">
         <p class="eyebrow">데이터</p>
         <h2>이 기기에만 저장됩니다.</h2>
-        <p class="sec-desc">작성 내용은 이 브라우저에만 저장되고 외부로 전송되지 않아요. 기기를 바꾸거나 기록을 지우기 전에는 JSON 백업을 내려받아 두세요.</p>
+        <p class="sec-desc">작성 내용은 이 브라우저에만 저장되고 외부로 전송되지 않아요. JSON 백업에는 사무소 정보와 호실 목록 전체가 들어가고, 예전 단일 대장 백업 파일도 그대로 불러올 수 있어요.</p>
       </div>
       <div class="tools-row">
         <button type="button" class="btn btn-soft" id="demoBtn">카페 데모 불러오기</button>
         <button type="button" class="btn btn-soft" id="backupBtn">JSON 백업 내려받기</button>
         <label class="btn btn-soft file-btn">JSON 불러오기<input type="file" id="restoreInput" accept="application/json,.json"></label>
+        <button type="button" class="btn btn-soft" id="csvUnits">호실 목록 CSV</button>
+        <button type="button" class="btn btn-soft" id="csvItems">현재 대장 품목 CSV</button>
         <button type="button" class="btn btn-danger-ghost" id="resetBtn">전체 초기화</button>
       </div>
       <p class="usage-text" id="usageText"></p>
@@ -1031,10 +1091,11 @@ function fmtShort(iso){
 }
 function nl2br(s){ return String(s || '').replace(/\n/g, '<br>'); }
 
-/* ---------- state ---------- */
-function blankState(){
+/* ---------- state (v2: 사무소 + 여러 호실 대장) ---------- */
+function blankUnit(id){
   return {
-    v: 1,
+    id: id || uid(),
+    updatedAt: new Date().toISOString(),
     shop: {
       name:'', category:'', address:'', contractDate:'', premium:'', deposit:'', rent:'', dealMemo:'',
       transferorName:'', transferorPhone:'', transfereeName:'', transfereePhone:'',
@@ -1054,8 +1115,31 @@ function blankState(){
   };
 }
 
-function normalize(raw){
-  const base = blankState();
+function activeUnitOf(st){
+  for(var i = 0; i < st.units.length; i++){ if(st.units[i].id === st.currentId) return st.units[i]; }
+  return st.units[0];
+}
+function activeUnit(){ return activeUnitOf(state); }
+
+// state.shop / items / meters / signatures 는 ‘지금 쓰는 대장’을 가리킨다 (저장 시에는 units 안에만 남음)
+function makeState(office, units, currentId){
+  var st = { v: 2, office: office, units: units, currentId: currentId };
+  ['shop','items','meters','signatures'].forEach(function(k){
+    Object.defineProperty(st, k, {
+      configurable: true,
+      get: function(){ return activeUnitOf(st)[k]; },
+      set: function(val){ activeUnitOf(st)[k] = val; }
+    });
+  });
+  return st;
+}
+function blankState(){
+  var u = blankUnit('u1');
+  return makeState({ name:'', agent:'', phone:'' }, [u], u.id);
+}
+
+function normalizeUnit(raw, fallbackId){
+  const base = blankUnit(fallbackId);
   if(!raw || typeof raw !== 'object') return base;
   base.shop = Object.assign(base.shop, (raw.shop && typeof raw.shop === 'object') ? raw.shop : {});
   Object.keys(base.shop).forEach(k => { base.shop[k] = base.shop[k] == null ? '' : String(base.shop[k]); });
@@ -1104,8 +1188,34 @@ function normalize(raw){
       base.signatures[r] = {data: sig.data, at: sig.at ? String(sig.at) : new Date().toISOString()};
     }
   });
+  if(raw.id) base.id = String(raw.id);
+  if(raw.updatedAt) base.updatedAt = String(raw.updatedAt);
   return base;
 }
+
+function normalizeState(raw){
+  if(!raw || typeof raw !== 'object') return blankState();
+  var o = (raw.office && typeof raw.office === 'object') ? raw.office : {};
+  var office = { name: String(o.name || ''), agent: String(o.agent || ''), phone: String(o.phone || '') };
+  var units = [];
+  if(Array.isArray(raw.units) && raw.units.length){
+    units = raw.units.map(function(u, i){ return normalizeUnit(u, 'u' + (i + 1)); });
+  } else {
+    // 예전(v1) 단일 대장 백업 → 첫 번째 호실로
+    var unit = normalizeUnit(raw, 'u1');
+    if(!office.name && unit.shop.brokerOffice) office.name = unit.shop.brokerOffice;
+    if(!office.agent && unit.shop.brokerName) office.agent = unit.shop.brokerName;
+    if(!office.phone && unit.shop.brokerPhone) office.phone = unit.shop.brokerPhone;
+    units = [unit];
+  }
+  var seen = {};
+  units.forEach(function(u){ if(seen[u.id]) u.id = uid(); seen[u.id] = true; });
+  var cur = units.some(function(u){ return u.id === raw.currentId; }) ? raw.currentId : units[0].id;
+  return makeState(office, units, cur);
+}
+function normalize(raw){ return normalizeState(raw); }
+
+
 
 let state = blankState();
 
@@ -1128,9 +1238,12 @@ function saveNow(){
   clearTimeout(saveTimer);
   saveTimer = null;
   try{
+    var au = activeUnit();
+    if(au) au.updatedAt = new Date().toISOString();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     setSaveStatus('ok', '기기에 저장됨');
     updateUsage();
+    if($('#unitList')) renderUnits();
   }catch(err){
     console.warn('저장 실패', err);
     setSaveStatus('error', '저장 공간이 부족해요');
@@ -1234,6 +1347,185 @@ function bindShopInputs(){
     });
   });
 }
+function bindOfficeInputs(){
+  $$('[data-office]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.office[el.dataset.office] = el.value;
+      scheduleSave();
+    });
+  });
+}
+function renderOfficeInputs(){
+  $$('[data-office]').forEach(el => {
+    if(document.activeElement !== el) el.value = (state.office && state.office[el.dataset.office]) || '';
+  });
+}
+
+/* ---------- 호실 목록 (v2) ---------- */
+function unitLabel(u, idx){
+  var nm = ((u.shop && u.shop.name) || '').trim();
+  if(nm) return nm;
+  var ad = ((u.shop && u.shop.address) || '').trim();
+  if(ad) return ad.length > 28 ? ad.slice(0, 28) + '…' : ad;
+  return '이름 없는 대장 ' + (idx + 1);
+}
+function renderUnits(){
+  var list = $('#unitList');
+  if(!list) return;
+  var count = $('#unitCount');
+  if(count) count.textContent = '대장 ' + state.units.length + '개';
+  list.innerHTML = state.units.map(function(u, idx){
+    var isCur = u.id === state.currentId;
+    var signed = SIGN_ROLES.filter(function(r){ return u.signatures && u.signatures[r.key] && u.signatures[r.key].data; }).length;
+    var meta = [];
+    var addr = ((u.shop && u.shop.address) || '').trim();
+    if(addr) meta.push(addr.length > 34 ? addr.slice(0, 34) + '…' : addr);
+    meta.push('품목 ' + ((u.items && u.items.length) || 0) + '종');
+    meta.push('서명 ' + signed + '/3');
+    if(u.updatedAt) meta.push(fmtShort(u.updatedAt) + ' 저장');
+    return '<article class="unit-card' + (isCur ? ' is-current' : '') + '" data-unit="' + esc(u.id) + '">' +
+      '<div class="unit-main">' +
+        (isCur ? '<span class="unit-chip">작성 중</span>' : '') +
+        '<strong class="unit-name">' + esc(unitLabel(u, idx)) + '</strong>' +
+        '<span class="unit-meta">' + esc(meta.join(' · ')) + '</span>' +
+      '</div>' +
+      '<div class="unit-actions">' +
+        (isCur ? '' : '<button type="button" class="btn btn-soft btn-sm unit-btn" data-unit-act="open">열기</button>') +
+        '<button type="button" class="btn btn-soft btn-sm unit-btn" data-unit-act="dup">복제</button>' +
+        '<button type="button" class="btn btn-soft btn-sm unit-btn unit-del" data-unit-act="del">삭제</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+function switchUnit(id){
+  if(id === state.currentId) return;
+  flushSave();
+  state.currentId = id;
+  renderAll();
+  saveNow();
+  var u = activeUnit();
+  toast('“' + unitLabel(u, state.units.indexOf(u)) + '” 대장으로 바꿨어요');
+  var sec = document.getElementById('sec-shop');
+  if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function addUnit(){
+  flushSave();
+  var u = blankUnit(uid());
+  if(state.office && (state.office.name || state.office.agent || state.office.phone)){
+    u.shop.brokerOffice = state.office.name || '';
+    u.shop.brokerName = state.office.agent || '';
+    u.shop.brokerPhone = state.office.phone || '';
+  }
+  state.units.push(u);
+  state.currentId = u.id;
+  renderAll();
+  saveNow();
+  toast('새 대장을 만들었어요 — 상가 정보를 적어 주세요');
+  var sec = document.getElementById('sec-shop');
+  if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function duplicateUnit(id){
+  var src = state.units.filter(function(x){ return x.id === id; })[0];
+  if(!src) return;
+  flushSave();
+  var copy = normalizeUnit(JSON.parse(JSON.stringify(src)), uid());
+  copy.id = uid();
+  copy.updatedAt = new Date().toISOString();
+  copy.shop.name = (src.shop.name || '').trim() ? src.shop.name.trim() + ' (복사)' : '';
+  ['transferor','transferee','broker'].forEach(function(k){ copy.signatures[k] = {data:null, at:null}; });
+  state.units.push(copy);
+  state.currentId = copy.id;
+  renderAll();
+  saveNow();
+  toast('대장을 복제했어요 — 서명은 비웠으니 다시 서명받아 주세요');
+}
+async function deleteUnit(id){
+  var idx = state.units.findIndex(function(x){ return x.id === id; });
+  if(idx < 0) return;
+  var u = state.units[idx];
+  var ok = await confirmDialog({
+    title:'이 대장을 삭제할까요?',
+    body:'“' + unitLabel(u, idx) + '” 대장과 그 안의 품목·사진·서명이 모두 지워지고 되돌릴 수 없어요.',
+    okText:'삭제', danger:true
+  });
+  if(!ok) return;
+  state.units.splice(idx, 1);
+  if(!state.units.length) state.units.push(blankUnit('u1'));
+  if(state.currentId === id) state.currentId = state.units[Math.min(idx, state.units.length - 1)].id;
+  renderAll();
+  saveNow();
+  toast('대장을 삭제했어요');
+}
+function bindUnits(){
+  var list = $('#unitList');
+  if(list){
+    list.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-unit-act]') : null;
+      if(!btn) return;
+      var card = btn.closest('.unit-card');
+      if(!card) return;
+      var id = card.getAttribute('data-unit');
+      var act = btn.getAttribute('data-unit-act');
+      if(act === 'open') switchUnit(id);
+      else if(act === 'dup') duplicateUnit(id);
+      else if(act === 'del') deleteUnit(id);
+    });
+  }
+  var add = $('#unitAdd');
+  if(add) add.addEventListener('click', addUnit);
+}
+
+/* ---------- CSV 내보내기 (v2) ---------- */
+function csvCell(v){
+  v = String(v == null ? '' : v);
+  return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function downloadCSV(filename, rows){
+  var text = '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  var blob = new Blob([text], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+}
+function stampNow(){
+  var d = new Date();
+  return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+function exportUnitsCSV(){
+  flushSave();
+  var head = ['호실(상호)','주소','계약일','권리금','보증금','월세','품목 수','총 수량','권리금 포함 수량','정상','점검 필요','고장·수리','서명','최근 저장'];
+  var rows = state.units.map(function(u, i){
+    var items = u.items || [];
+    var qty = items.reduce(function(a, it){ return a + (parseInt(it.qty, 10) || 0); }, 0);
+    var inc = items.filter(function(it){ return it.included; }).reduce(function(a, it){ return a + (parseInt(it.qty, 10) || 0); }, 0);
+    var st = {ok:0, check:0, broken:0};
+    items.forEach(function(it){ if(st[it.status] !== undefined) st[it.status]++; });
+    var signed = SIGN_ROLES.filter(function(r){ return u.signatures && u.signatures[r.key] && u.signatures[r.key].data; }).length;
+    return [ unitLabel(u, i), u.shop.address || '', u.shop.contractDate || '', u.shop.premium || '', u.shop.deposit || '', u.shop.rent || '',
+      String(items.length), String(qty), String(inc), String(st.ok), String(st.check), String(st.broken), signed + '/3', u.updatedAt ? fmtShort(u.updatedAt) : '' ];
+  });
+  downloadCSV('인수대장_호실목록_' + stampNow() + '.csv', [head].concat(rows));
+  toast('호실 목록 CSV를 내려받았어요 (' + rows.length + '개 대장)');
+}
+function exportItemsCSV(){
+  flushSave();
+  var au = activeUnit();
+  var label = ((au.shop && au.shop.name) || '').trim() || '현재 대장';
+  var head = ['호실','번호','품목','수량','소유관계','상태','권리금 포함','메모','사진 수'];
+  var rows = (au.items || []).map(function(it, i){
+    return [ label, String(i + 1), it.name || '', String(it.qty), OWN_LABEL[it.ownership] || it.ownership, STATUS_LABEL[it.status] || it.status,
+      it.included ? '포함' : '미포함', it.note || '', String((it.photos || []).length) ];
+  });
+  if(!rows.length) rows.push([label, '', '등록된 품목 없음', '', '', '', '', '', '']);
+  var safe = label.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24);
+  downloadCSV('인수대장_품목_' + safe + '_' + stampNow() + '.csv', [head].concat(rows));
+  toast('현재 대장 품목 CSV를 내려받았어요');
+}
+
 function renderShopInputs(){
   $$('[data-shop]').forEach(el => {
     el.value = state.shop[el.dataset.shop] || '';
@@ -1907,11 +2199,21 @@ function renderSheet(){
     </div>`;
   }).join('');
 
+  const off = state.office || {};
+  const offName = ((off.name || '').trim()) || ((sh.brokerOffice || '').trim());
+  const offAgent = (off.agent || '').trim();
+  const offPhone = (off.phone || '').trim();
+  const officeLine = [offAgent ? '담당 ' + offAgent : '', offPhone].filter(Boolean).join(' · ');
+  const officeBand = (offName || officeLine)
+    ? `<p class="sheet-office"><strong>${esc(offName || '중개사무소')}</strong>${officeLine ? `<span>${esc(officeLine)}</span>` : ''}</p>`
+    : '';
+
   const html = `
   <header class="sheet-head">
     <div>
       <p class="sheet-eyebrow">상가 양도·양수 현장 확인 기록</p>
       <h1>시설·집기 인수인계 대장</h1>
+      ${officeBand}
     </div>
     <div class="sheet-date">
       작성일
@@ -1972,7 +2274,7 @@ function renderSheet(){
   </div>
 
   <footer class="sheet-foot">
-    <span>상가 시설·집기 인수인계 대장</span>
+    <span>상가 시설·집기 인수인계 대장${offName ? ' · ' + esc(offName) : ''}${officeLine ? ' (' + esc(officeLine) + ')' : ''}</span>
     <span>${todayDot} 작성 · 현장 확인용</span>
   </footer>`;
 
@@ -2067,7 +2369,9 @@ async function restoreFromFile(file){
   try{
     const text = await file.text();
     const data = JSON.parse(text);
-    if(!data || typeof data !== 'object' || !data.shop || !Array.isArray(data.items)){
+    var looksV2 = data && typeof data === 'object' && Array.isArray(data.units) && data.units.some(function(u){ return u && u.shop && Array.isArray(u.items); });
+    var looksV1 = data && typeof data === 'object' && data.shop && Array.isArray(data.items);
+    if(!looksV2 && !looksV1){
       toast('인수대장 백업 파일이 아니에요');
       return;
     }
@@ -2079,10 +2383,10 @@ async function restoreFromFile(file){
       });
       if(!ok) return;
     }
-    state = normalize(data);
+    state = normalizeState(data);
     renderAll();
     saveNow();
-    toast('백업 파일을 불러왔어요');
+    toast('백업 파일을 불러왔어요' + (looksV2 ? ' (' + state.units.length + '개 대장)' : ''));
   }catch(err){
     console.warn('복원 실패', err);
     toast('파일을 읽지 못했어요. JSON 백업 파일인지 확인해 주세요');
@@ -2093,7 +2397,7 @@ async function resetAll(){
   if(hasContent()){
     const ok = await confirmDialog({
       title:'정말 전체 초기화할까요?',
-      body:'상가 정보·품목·사진·계량기·서명이 모두 지워지고 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 받아 두세요.',
+      body:'사무소 정보와 모든 호실 대장(상가 정보·품목·사진·계량기·서명)이 지워지고 되돌릴 수 없어요. 필요하면 먼저 JSON 백업을 받아 두세요.',
       okText:'초기화',
       danger:true
     });
@@ -2114,7 +2418,9 @@ async function loadDemo(){
     });
     if(!ok) return;
   }
+  var keepOffice = state.office;
   state = buildDemo();
+  if(keepOffice && (keepOffice.name || keepOffice.agent || keepOffice.phone)) state.office = keepOffice;
   renderAll();
   saveNow();
   window.scrollTo({top:0, behavior:'smooth'});
@@ -2126,6 +2432,8 @@ function bindDataTools(){
   $('#heroDemo').addEventListener('click', loadDemo);
   $('#backupBtn').addEventListener('click', downloadBackup);
   $('#resetBtn').addEventListener('click', resetAll);
+  $('#csvUnits').addEventListener('click', exportUnitsCSV);
+  $('#csvItems').addEventListener('click', exportItemsCSV);
   $('#restoreInput').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     e.target.value = '';
@@ -2395,6 +2703,8 @@ function buildDemo(){
    전체 렌더 & 초기화
    ============================================================ */
 function renderAll(){
+  renderOfficeInputs();
+  renderUnits();
   renderShopInputs();
   renderItems();
   renderMeters();
@@ -2408,6 +2718,8 @@ function init(){
   buildCatalog();
   buildSignGrid();
   initSignatures();
+  bindOfficeInputs();
+  bindUnits();
   bindShopInputs();
   bindCatalog();
   bindItemList();

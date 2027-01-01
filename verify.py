@@ -188,7 +188,9 @@ def run_desktop(browser, url):
     check('desktop: photo thumbnail added', gold_card.locator('.photo-thumb').count() == 1)
     stored = page.evaluate("localStorage.getItem('shopHandoverLedger.v1')")
     data = json.loads(stored)
-    g_item = [it for it in data['items'] if it['id'] == gold_id][0]
+    # v2: 저장 구조 { v:2, office, units:[{id, shop, items, ...}], currentId }
+    cur_unit = [u for u in data['units'] if u['id'] == data.get('currentId')][0] if 'units' in data else data
+    g_item = [it for it in cur_unit['items'] if it['id'] == gold_id][0]
     check('desktop: photo resized to <=640px', g_item['photos'][0].startswith('data:image/jpeg')
           and len(g_item['photos'][0]) < 200000, f"dataURL chars={len(g_item['photos'][0])}")
     gold_card.scroll_into_view_if_needed()
@@ -317,8 +319,9 @@ def run_desktop(browser, url):
     backup_path = TMP / 'backup_test.json'
     dl.save_as(str(backup_path))
     bdata = json.loads(backup_path.read_text(encoding='utf-8'))
-    check('desktop: backup JSON has 16 items + 3 sigs', len(bdata['items']) == 16
-          and all(bdata['signatures'][k]['data'] for k in ('transferor','transferee','broker')),
+    b_unit = ([u for u in bdata.get('units', []) if u['id'] == bdata.get('currentId')] or bdata.get('units') or [bdata])[0]
+    check('desktop: backup JSON has 16 items + 3 sigs', len(b_unit['items']) == 16
+          and all(b_unit['signatures'][k]['data'] for k in ('transferor','transferee','broker')),
           dl.suggested_filename)
 
     page.click('#resetBtn')
